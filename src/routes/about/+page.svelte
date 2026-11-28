@@ -8,7 +8,7 @@
 
 <PageSeo {title} {description}/>
 
-<section class="hero site-section site-section--alternate" aria-labelledby="about-title">
+<section class="hero site-section" aria-labelledby="about-title">
     <div class="site-container split-layout">
         <div class="split-layout__content">
             <h1 class="hero-title" id="about-title">About me</h1>
@@ -29,9 +29,9 @@
     </div>
 </section>
 
-<ProfessionalExperience newest/>
+<ProfessionalExperience newest alternate/>
 
-<div class="site-section site-section--alternate">
+<div class="site-section">
     <div class="site-container content-grid">
         <section class="content-panel flex flex-col gap-4 p-6 sm:p-8" aria-labelledby="side-projects">
             <h2 class="section-title" id="side-projects">Side projects</h2>

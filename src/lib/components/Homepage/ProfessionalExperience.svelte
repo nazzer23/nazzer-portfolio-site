@@ -2,7 +2,7 @@
     import SectionHeading from "#lib/components/SectionHeading.svelte";
     import Timeline from "#lib/components/Timeline.svelte";
 
-    let {newest = false}: { newest?: boolean } = $props();
+    let {newest = false, alternate = false}: { newest?: boolean; alternate?: boolean } = $props();
 
     const experience = [
         {
@@ -42,7 +42,7 @@
     const items = $derived(newest ? [...experience].reverse() : experience);
 </script>
 
-<section class="site-section">
+<section class="site-section" class:site-section--alternate={alternate}>
     <div class="site-container section-content">
         <SectionHeading
                 description="A look at my journey through software engineering and product development."
