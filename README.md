@@ -1,0 +1,3 @@
+# Ben Vernazza Portfolio Website
+## Version.... Late November 2026
+Something that has recently been frustrating me is that the original [nazzer.dev site](https://github.com/nazzer23/Nazzer_dev_Site_Laravel) was completely AI generated. For the most part. Purely because as a developer, I had lost the love for the very thing that I was doing. This site rebuild was to prove to myself that the passion was still there.

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>%sveltekit.status% | This page couldn’t load</title>
+    <style>
+        body {
+            margin: 0;
+            padding: clamp(2rem, 8vw, 6rem) 1rem;
+            background: #f5f8fc;
+            color: #243247;
+            font: 1rem / 1.5 Inter, system-ui, sans-serif;
+        }
+
+        .content-panel {
+            box-sizing: border-box;
+            max-width: 44rem;
+            margin-inline: auto;
+            padding: clamp(2.5rem, 8vw, 4rem) clamp(1.25rem, 4vw, 2rem);
+            border: 1px solid #d5e0ec;
+            border-radius: 1rem;
+            background: #fff;
+            box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0;
+            color: #142033;
+            font-size: clamp(2.25rem, 5vw, 3.75rem);
+            line-height: 1.1;
+            letter-spacing: -.025em;
+            text-wrap: balance;
+        }
+
+        h1 span {
+            color: #3975b8;
+        }
+
+        a {
+            box-sizing: border-box;
+            display: inline-flex;
+            min-height: 2.75rem;
+            align-items: center;
+            margin-top: 2rem;
+            padding: .75rem 1.25rem;
+            border-radius: .5rem;
+            background: #3975b8;
+            color: #fff;
+            font-size: .875rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        a:hover {
+            background: #2c609c;
+        }
+
+        a:active {
+            background: #214b7d;
+        }
+
+        a:focus-visible {
+            outline: 2px solid #3975b8;
+            outline-offset: 4px;
+        }
+    </style>
+</head>
+<body>
+<main class="content-panel">
+    <h1>This page couldn’t load <span>(%sveltekit.status%)</span></h1>
+    <a href="/">Back to home</a>
+</main>
+</body>
+</html>

@@ -1,0 +1,396 @@
+@import 'tailwindcss';
+
+@font-face {
+    font-family: Montserrat;
+    src: url('/fonts/montserrat-latin.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@custom-variant laptop (@media (max-width: 1280px));
+@custom-variant tablet (@media (max-width: 1024px));
+@custom-variant mobile (@media (max-width: 767px));
+
+@theme {
+    --color-canvas: #F5F8FC;
+    --color-surface: #E8EFF7;
+    --color-panel: #FFFFFF;
+
+    --color-ink: #243247;
+    --color-heading: #142033;
+    --color-muted: #5E7086;
+
+    --color-line: #D5E0EC;
+    --color-control: #8294AA;
+
+    --color-primary: #3975B8;
+    --color-primary-hover: #2C609C;
+    --color-primary-active: #214B7D;
+    --color-primary-soft: #E1EFFF;
+    --color-primary-light: #9CC8F2;
+
+    --color-success: #24734E;
+    --color-success-soft: #E5F5EC;
+
+    --color-warning: #895509;
+    --color-warning-soft: #FFF3D6;
+
+    --color-danger: #B53C45;
+    --color-danger-soft: #FDEBED;
+
+    --font-sans: Montserrat, ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+    body {
+        @apply bg-canvas font-sans text-ink antialiased;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-4 outline-primary;
+    }
+
+    ::selection {
+        @apply bg-primary-soft text-heading;
+    }
+}
+
+@layer components {
+    .site-container {
+        @apply mx-auto w-full max-w-7xl px-8;
+    }
+
+    .site-container--narrow {
+        @apply max-w-3xl;
+    }
+
+    .site-container--fluid {
+        @apply max-w-none;
+    }
+
+    .site-section {
+        @apply py-22;
+    }
+
+    .site-section--compact {
+        @apply py-12;
+    }
+
+    .site-section--alternate {
+        @apply bg-surface;
+    }
+
+    .section-content {
+        @apply flex flex-col gap-12;
+    }
+
+    .section-content--compact {
+        @apply gap-6;
+    }
+
+    @variant tablet {
+        .site-container {
+            @apply px-6;
+        }
+
+        .site-section {
+            @apply py-16;
+        }
+
+        .site-section--compact {
+            @apply py-12;
+        }
+
+        .section-content {
+            @apply gap-10;
+        }
+
+        .section-content--compact {
+            @apply gap-6;
+        }
+    }
+
+    @variant mobile {
+        .site-container {
+            @apply px-4;
+        }
+
+        .site-section {
+            @apply py-12;
+        }
+
+        .site-section--compact {
+            @apply py-8;
+        }
+
+        .section-content {
+            @apply gap-8;
+        }
+
+        .section-content--compact {
+            @apply gap-4;
+        }
+    }
+
+    .content-grid {
+        @apply grid grid-cols-1 gap-6 md:grid-cols-2;
+    }
+
+    .split-layout {
+        @apply grid grid-cols-[3fr_2fr] items-center gap-16 tablet:gap-10 mobile:grid-cols-1 mobile:gap-8;
+    }
+
+    .split-layout__content {
+        @apply flex min-w-0 flex-col items-start;
+    }
+
+    .split-layout__media {
+        @apply flex items-center justify-center;
+    }
+
+    .section-heading {
+        @apply flex flex-col items-start gap-3;
+    }
+
+    .section-heading--centered {
+        @apply items-center text-center text-balance;
+    }
+
+    .section-title {
+        @apply text-3xl font-bold tracking-tight text-heading mobile:text-2xl;
+    }
+
+    .section-description {
+        @apply max-w-2xl text-base leading-relaxed text-muted;
+    }
+
+    .btn {
+        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-colors;
+    }
+
+    .btn-primary {
+        @apply bg-primary text-white hover:bg-primary-hover active:bg-primary-active;
+    }
+
+    .btn-secondary {
+        @apply border border-control bg-panel text-ink hover:bg-surface;
+    }
+
+    .btn-ghost {
+        @apply text-primary-active hover:bg-primary-soft;
+    }
+
+    .btn-danger {
+        @apply bg-danger text-white hover:bg-danger/90;
+    }
+
+    .btn:disabled {
+        @apply cursor-not-allowed bg-surface text-muted opacity-70;
+    }
+
+    .badge,
+    .tag {
+        @apply inline-flex items-center py-1 text-xs font-medium;
+    }
+
+    .badge {
+        @apply rounded-full px-3;
+    }
+
+    .badge-info,
+    .tag {
+        @apply bg-primary-soft text-primary-active;
+    }
+
+    .badge-success {
+        @apply bg-success-soft text-success;
+    }
+
+    .badge-warning {
+        @apply bg-warning-soft text-warning;
+    }
+
+    .badge-danger {
+        @apply bg-danger-soft text-danger;
+    }
+
+    .tag {
+        @apply rounded-md px-2.5;
+    }
+
+    .field label {
+        @apply block text-sm font-semibold text-heading;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+        @apply mt-2 block w-full rounded-lg border border-control bg-panel px-3 py-2.5 text-sm text-ink focus:border-primary;
+    }
+
+    .field input,
+    .field textarea {
+        @apply placeholder:text-muted;
+    }
+
+    .field textarea {
+        @apply min-h-28 resize-y;
+    }
+
+    .field :is(input, textarea, select)[aria-invalid='true'] {
+        @apply border-danger;
+    }
+
+    .field :is(input, textarea, select):disabled {
+        @apply cursor-not-allowed bg-surface;
+    }
+
+    .field p {
+        @apply mt-2 text-xs text-muted;
+    }
+
+    .field p.error {
+        @apply text-danger;
+    }
+
+    .field-check {
+        @apply flex items-center gap-2 text-sm text-ink;
+    }
+
+    .field-check input {
+        @apply rounded border-control text-primary;
+    }
+
+    .content-panel {
+        @apply rounded-2xl border border-line bg-panel p-6;
+    }
+
+    .content-panel--spacious {
+        @apply px-8 py-16 shadow-xs mobile:px-5 mobile:py-10;
+    }
+
+    .card {
+        @apply flex h-full flex-col gap-4 shadow-xs transition-shadow duration-450 hover:shadow-md;
+    }
+
+    .card__header {
+        @apply flex items-center justify-between gap-3;
+    }
+
+    .card__icon {
+        @apply grid size-12 shrink-0 place-items-center rounded-xl bg-primary-soft text-xl font-bold text-primary-active;
+    }
+
+    .card__title {
+        @apply text-xl font-semibold leading-snug text-heading;
+    }
+
+    .card__description {
+        @apply text-sm leading-relaxed text-muted;
+    }
+
+    .card__tags {
+        @apply flex flex-wrap gap-2;
+    }
+
+    .card-footer {
+        @apply mt-auto w-full border-t border-line pt-4;
+    }
+
+    .site-header {
+        @apply sticky top-0 z-50 border-b border-line bg-panel/90 backdrop-blur-xl;
+    }
+
+    .site-nav {
+        @apply flex min-h-20 items-center justify-between gap-4 mobile:min-h-16;
+    }
+
+    .site-brand {
+        @apply text-xl font-bold tracking-tight text-heading;
+    }
+
+    .site-brand span {
+        @apply text-primary;
+    }
+
+    .nav-links {
+        @apply flex flex-wrap items-center gap-6;
+    }
+
+    .nav-desktop {
+        @apply hidden items-center gap-6 md:flex;
+    }
+
+    .nav-link {
+        @apply text-sm font-medium text-muted transition-colors hover:text-primary-active;
+    }
+
+    .nav-link[aria-current='page'] {
+        @apply font-semibold text-primary-active;
+    }
+
+    .nav-toggle {
+        @apply rounded-lg p-2 text-heading hover:bg-surface md:hidden;
+    }
+
+    .nav-toggle-icon {
+        @apply size-6;
+    }
+
+    .nav-mobile {
+        @apply border-t border-line bg-panel py-4 md:hidden;
+    }
+
+    .nav-mobile a {
+        @apply block px-3 py-2;
+    }
+
+    .hero {
+        @apply relative;
+    }
+
+    .hero-title {
+        @apply max-w-3xl text-3xl font-bold tracking-tight text-heading sm:text-4xl lg:text-5xl;
+    }
+
+    .hero-title span {
+        @apply text-primary;
+    }
+
+    .hero-description {
+        @apply mt-5 max-w-2xl text-lg leading-relaxed text-muted mobile:text-base;
+    }
+
+    .hero-actions {
+        @apply mt-8 flex flex-wrap gap-3;
+    }
+
+    .hero-image {
+        @apply w-full max-w-80 shadow-xl rounded-2xl bg-surface object-cover;
+    }
+
+    .content-link {
+        @apply block w-fit text-sm font-medium text-primary-active underline underline-offset-4 transition-colors hover:text-primary-hover;
+    }
+
+    .site-footer {
+        @apply border-t border-line bg-panel/90;
+    }
+
+    .footer-inner {
+        @apply flex flex-col gap-x-6 py-4 text-xs leading-relaxed text-muted md:flex-row md:items-end md:justify-between;
+    }
+
+    .footer-links {
+        @apply flex flex-wrap gap-x-4 md:justify-end;
+    }
+
+    .footer-link {
+        @apply inline-flex min-h-11 items-end pb-0.5 font-medium transition-colors hover:text-primary-active hover:underline focus-visible:underline md:pointer-fine:min-h-0 md:pointer-fine:pb-0 aria-[current=page]:text-primary-active aria-[current=page]:underline;
+    }
+
+    .policy-link {
+        @apply text-primary-active underline underline-offset-4 hover:text-primary-hover;
+    }
+}
