@@ -65,8 +65,8 @@
                 aria-expanded={open}
                 aria-label={open ? 'Close menu' : 'Open menu'}
                 bind:this={menuButton}
-                class="rounded-lg p-2 text-heading
-                   transition-colors hover:bg-surface md:hidden"
+                class="hidden rounded-lg p-2 text-heading
+                   transition-colors hover:bg-surface tablet:block"
                 onclick={() => open = !open}
                 type="button"
         >
