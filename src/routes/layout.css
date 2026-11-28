@@ -327,6 +327,24 @@
         @apply bg-primary ring-4 ring-primary-soft;
     }
 
+    @media (prefers-reduced-motion: no-preference) {
+        .timeline-item--current::after {
+            animation: timeline-current-halo 3s ease-out infinite;
+        }
+    }
+
+    @keyframes timeline-current-halo {
+        from {
+            box-shadow: 0 0 0 4px var(--color-primary-soft),
+            0 0 0 5px color-mix(in srgb, var(--color-primary) 22%, transparent);
+        }
+
+        75%, to {
+            box-shadow: 0 0 0 4px var(--color-primary-soft),
+            0 0 0 12px transparent;
+        }
+    }
+
     .timeline-date {
         @apply pt-2.5 text-[0.875rem] font-medium text-muted;
     }
