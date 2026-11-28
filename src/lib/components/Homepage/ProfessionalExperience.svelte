@@ -1,6 +1,8 @@
-<script>
+<script lang="ts">
     import SectionHeading from "#lib/components/SectionHeading.svelte";
     import Timeline from "#lib/components/Timeline.svelte";
+
+    let {newest = false}: { newest?: boolean } = $props();
 
     const experience = [
         {
@@ -36,6 +38,8 @@
             current: true
         }
     ];
+
+    const items = $derived(newest ? [...experience].reverse() : experience);
 </script>
 
 <section class="site-section">
@@ -45,6 +49,6 @@
                 title="Professional Experience"
         />
 
-        <Timeline items={experience}/>
+        <Timeline items={items}/>
     </div>
 </section>
