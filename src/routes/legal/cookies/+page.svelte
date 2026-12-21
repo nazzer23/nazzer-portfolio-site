@@ -11,8 +11,8 @@
 
 <header class="space-y-3">
     <h1 class="section-title">{title}</h1>
-    <p>The portfolio does not currently set cookies. We plan to add optional Google Analytics cookies to measure visits
-        and use of the site.</p>
+    <p>The portfolio uses optional Google Analytics cookies to measure visits and use of the site. They are only set if
+        you accept them.</p>
 </header>
 
 <section class="space-y-3">
@@ -25,9 +25,11 @@
 
 <section class="space-y-3">
     <h2 class="text-lg font-semibold text-heading">Managing your choice</h2>
-    <p>When analytics is enabled, you will be able to accept or reject it and change your decision later. The site will
-        store your choice so it can honour it on later visits. You can also block or remove cookies in your browser
-        settings.</p>
+    <p>You can accept or reject analytics cookies in the banner shown on your first visit. To change your decision, select
+        Cookie Settings at the bottom of any page. If you reject after accepting, the site stops using Google Analytics
+        and deletes its cookies.</p>
+    <p>The site keeps your choice in your browser’s local storage so it can honour it on later visits. You can also block
+        or remove cookies in your browser settings.</p>
 </section>
 
 <section class="space-y-3">

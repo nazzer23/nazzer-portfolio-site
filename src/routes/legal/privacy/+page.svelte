@@ -24,11 +24,11 @@
 
 <section class="space-y-3">
     <h2 class="text-lg font-semibold text-heading">Google Analytics</h2>
-    <p>Google Analytics is planned for this site. Once enabled, we will use it with your consent to understand which
-        pages people visit and how they use the portfolio. Google Analytics can receive information about pages viewed,
+    <p>With your consent, we use Google Analytics to understand which pages people visit and how they use the portfolio.
+        It does not load unless you accept analytics cookies. Google Analytics can receive information about pages viewed,
         referral sources, browser and device type, and approximate location.</p>
-    <p>The <a class="policy-link" href="/legal/cookies">Cookie Policy</a> explains analytics cookies and how consent
-        will be managed. Google explains <a class="policy-link"
+    <p>The <a class="policy-link" href="/legal/cookies">Cookie Policy</a> explains analytics cookies and how to
+        change or withdraw your consent. Google explains <a class="policy-link"
                                             href="https://policies.google.com/technologies/partner-sites">how it uses
             information from sites that use its services</a>.</p>
 </section>
@@ -43,8 +43,8 @@
 
 <section class="space-y-3">
     <h2 class="text-lg font-semibold text-heading">Who receives information</h2>
-    <p>Our hosting and email providers process information to deliver those services. Google will receive analytics
-        information from visitors who consent once analytics is enabled. We may disclose information to authorities when
+    <p>Our hosting and email providers process information to deliver those services. Google receives analytics
+        information from visitors who consent. We may disclose information to authorities when
         the law requires it.</p>
 </section>
 
