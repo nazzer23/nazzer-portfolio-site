@@ -170,7 +170,7 @@
     }
 
     .btn {
-        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-colors;
+        @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-colors;
     }
 
     .btn-primary {
@@ -178,7 +178,7 @@
     }
 
     .btn-secondary {
-        @apply border border-control bg-panel text-ink hover:bg-surface;
+        @apply border border-control bg-panel text-ink hover:bg-surface active:bg-line;
     }
 
     .btn-ghost {
