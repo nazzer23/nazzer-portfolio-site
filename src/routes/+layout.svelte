@@ -5,8 +5,12 @@
 
     import NavBar from '#lib/components/NavBar.svelte';
     import Footer from "#lib/components/Footer.svelte";
+    import ConsentBanner from '#lib/components/ConsentBanner.svelte';
+    import {initialiseAnalytics} from '#lib/analytics.svelte.js';
 
     let {children} = $props();
+
+    initialiseAnalytics();
 
     setContext('company', {
         name: 'Nazzer Development Limited',
@@ -29,5 +33,7 @@
     </main>
 
     <Footer/>
+
+    <ConsentBanner/>
 
 </div>
